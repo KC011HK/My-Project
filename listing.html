@@ -62,6 +62,24 @@
       text-decoration: none;
     }
 
+    .nav-links a.home-link {
+      display: inline-block;
+      padding: 0.45rem 1.1rem;
+      border: 1.5px solid #2b6cb0;
+      border-radius: 8px;
+      color: #2b6cb0;
+      font-weight: 600;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-links a.home-link:hover,
+    .nav-links a.home-link:focus-visible {
+      transform: translateY(-2px);
+      background: #2b6cb0;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(43, 108, 176, 0.25);
+    }
+
     .section {
       padding: 4.5rem 0;
     }
@@ -155,6 +173,17 @@
         gap: 0.75rem;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-links a.home-link {
+        transition: none;
+      }
+
+      .nav-links a.home-link:hover,
+      .nav-links a.home-link:focus-visible {
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -162,7 +191,7 @@
     <div class="container nav-content">
       <a href="index.html" class="logo">Blue<span>Sky</span></a>
       <nav class="nav-links" aria-label="მთავარი ნავიგაცია">
-        <a href="index.html">მთავარი</a>
+        <a href="index.html" class="home-link" aria-current="page">მთავარი</a>
       </nav>
     </div>
   </header>
