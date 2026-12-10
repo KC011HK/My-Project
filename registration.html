@@ -80,6 +80,7 @@
       <a href="index.html" class="logo">Blue<span>Sky</span></a>
       <nav class="nav-links" aria-label="მთავარი ნავიგაცია">
         <a href="index.html" class="btn-outline home-link">მთავარი</a>
+        <a href="login.html">შესვლა</a>
       </nav>
     </div>
   </header>
@@ -87,7 +88,7 @@
   <main class="register-page">
     <section class="register-container" aria-labelledby="registration-title">
       <h1 id="registration-title">რეგისტრაცია</h1>
-      <form class="register-form" action="/register" method="POST">
+      <form class="register-form" id="registration-form">
         <div class="form-group">
           <label for="fullname">სახელი და გვარი</label>
           <input class="form-control" type="text" id="fullname" name="fullname"
@@ -123,10 +124,15 @@
 
         <button class="btn-primary" type="submit">რეგისტრაცია</button>
       </form>
+      <p class="auth-notice" id="registration-notice" role="status" aria-live="polite">
+        რეგისტრაცია ჯერ არ არის დაკავშირებული სერვერთან.
+      </p>
+      <p class="auth-switch">უკვე გაქვთ ანგარიში? <a href="login.html">შედით</a></p>
     </section>
   </main>
 
   <script>
+    const registrationForm = document.getElementById("registration-form");
     const password = document.getElementById("password");
     const confirmPassword = document.getElementById("confirm-password");
 
@@ -140,6 +146,11 @@
 
     password.addEventListener("input", validatePasswordMatch);
     confirmPassword.addEventListener("input", validatePasswordMatch);
+    registrationForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("registration-notice").textContent =
+        "რეგისტრაცია დროებით მიუწვდომელია — სერვერთან დაკავშირება ჯერ არ არის დამატებული.";
+    });
   </script>
 </body>
 </html>
