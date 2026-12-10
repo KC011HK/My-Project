@@ -39,6 +39,8 @@
 
     .nav-content {
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
     .logo {
@@ -54,7 +56,8 @@
     }
 
     .nav-links {
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
     }
 
     .nav-links a {
@@ -191,7 +194,12 @@
     <div class="container nav-content">
       <a href="index.html" class="logo">Blue<span>Sky</span></a>
       <nav class="nav-links" aria-label="მთავარი ნავიგაცია">
-        <a href="index.html" class="home-link" aria-current="page">მთავარი</a>
+        <a href="index.html" class="home-link">მთავარი</a>
+        <a href="listing.html" aria-current="page">შეთავაზება</a>
+        <a href="upiratesoba.html">უპირატესობები</a>
+        <a href="registration.html">რეგისტრაცია</a>
+        <a href="login.html">შესვლა</a>
+        <a href="index.html#contact">კონსულტაცია</a>
       </nav>
     </div>
   </header>

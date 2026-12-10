@@ -489,6 +489,23 @@ body {
   resize: vertical;
 }
 
+.contact-map {
+  padding-bottom: 2rem;
+}
+
+.contact-map h3 {
+  margin-bottom: 0.75rem;
+  color: var(--white);
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 10px;
+}
+
 .contact-form input:focus,
 .contact-form textarea:focus {
   outline: none;
