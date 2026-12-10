@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>რეგისტრაცია — BlueSky</title>
+  <title>შესვლა და რეგისტრაცია — BlueSky</title>
   <link rel="stylesheet" href="style.css">
   <style>
     .register-page {
@@ -15,7 +15,7 @@
     }
 
     .register-container {
-      width: min(100%, 480px);
+      width: min(100%, 520px);
       padding: clamp(1.25rem, 5vw, 2.5rem);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -67,6 +67,45 @@
       font: inherit;
     }
 
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem;
+      margin-bottom: 1.5rem;
+      padding: 0.35rem;
+      border-radius: 8px;
+      background: var(--bg-light);
+    }
+
+    .auth-tab {
+      min-height: 44px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--slate-muted);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-tab[aria-pressed="true"] {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+
+    .auth-tab:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .auth-notice {
+      margin-top: 1rem;
+      color: var(--slate-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
     @media (max-width: 560px) {
       .register-page {
         min-height: calc(100vh - 64px);
@@ -82,62 +121,115 @@
         <a href="index.html" class="btn-outline home-link">მთავარი</a>
         <a href="listing.html">შეთავაზება</a>
         <a href="upiratesoba.html">უპირატესობები</a>
-        <a href="registration.html" aria-current="page">რეგისტრაცია</a>
-        <a href="login.html">შესვლა</a>
+        <a href="registration.html" aria-current="page">შესვლა / რეგისტრაცია</a>
         <a href="index.html#contact">კონსულტაცია</a>
       </nav>
     </div>
   </header>
 
   <main class="register-page">
-    <section class="register-container" aria-labelledby="registration-title">
-      <h1 id="registration-title">რეგისტრაცია</h1>
-      <form class="register-form" id="registration-form">
-        <div class="form-group">
-          <label for="fullname">სახელი და გვარი</label>
-          <input class="form-control" type="text" id="fullname" name="fullname"
-            placeholder="შეიყვანეთ სახელი და გვარი" autocomplete="name"
-            minlength="2" required>
-        </div>
+    <section class="register-container" aria-labelledby="auth-title">
+      <h1 id="auth-title">BlueSky ანგარიში</h1>
+      <div class="auth-tabs" role="group" aria-label="ანგარიშის მოქმედება">
+        <button class="auth-tab" type="button" id="login-tab" aria-controls="login-panel"
+          aria-pressed="false">შესვლა</button>
+        <button class="auth-tab" type="button" id="register-tab" aria-controls="register-panel"
+          aria-pressed="true">რეგისტრაცია</button>
+      </div>
 
-        <div class="form-group">
-          <label for="email">ელ. ფოსტა</label>
-          <input class="form-control" type="email" id="email" name="email"
-            placeholder="example@mail.com" autocomplete="email" required>
-        </div>
+      <section id="login-panel" aria-labelledby="login-tab" hidden>
+        <form class="register-form" id="login-form">
+          <div class="form-group">
+            <label for="login-email">ელ. ფოსტა</label>
+            <input class="form-control" type="email" id="login-email" name="email"
+              placeholder="example@mail.com" autocomplete="email" required>
+          </div>
 
-        <div class="form-group">
-          <label for="phone">ტელეფონის ნომერი</label>
-          <input class="form-control" type="tel" id="phone" name="phone"
-            placeholder="+995 5XX XX XX XX" autocomplete="tel" required>
-        </div>
+          <div class="form-group">
+            <label for="login-password">პაროლი</label>
+            <input class="form-control" type="password" id="login-password" name="password"
+              placeholder="შეიყვანეთ პაროლი" autocomplete="current-password" required>
+          </div>
 
-        <div class="form-group">
-          <label for="password">პაროლი</label>
-          <input class="form-control" type="password" id="password" name="password"
-            placeholder="მინიმუმ 8 სიმბოლო" autocomplete="new-password"
-            minlength="8" required>
-        </div>
+          <button class="btn-primary" type="submit">შესვლა</button>
+        </form>
+        <p class="auth-notice" id="login-notice" role="status" aria-live="polite">
+          ავტორიზაცია ჯერ არ არის დაკავშირებული სერვერთან.
+        </p>
+      </section>
 
-        <div class="form-group">
-          <label for="confirm-password">გაიმეორეთ პაროლი</label>
-          <input class="form-control" type="password" id="confirm-password"
-            name="confirm_password" placeholder="გაიმეორეთ პაროლი"
-            autocomplete="new-password" minlength="8" required>
-        </div>
+      <section id="register-panel" aria-labelledby="register-tab">
+        <form class="register-form" id="registration-form">
+          <div class="form-group">
+            <label for="fullname">სახელი და გვარი</label>
+            <input class="form-control" type="text" id="fullname" name="fullname"
+              placeholder="შეიყვანეთ სახელი და გვარი" autocomplete="name"
+              minlength="2" required>
+          </div>
 
-        <button class="btn-primary" type="submit">რეგისტრაცია</button>
-      </form>
-      <p class="auth-notice" id="registration-notice" role="status" aria-live="polite">
-        რეგისტრაცია ჯერ არ არის დაკავშირებული სერვერთან.
-      </p>
-      <p class="auth-switch">უკვე გაქვთ ანგარიში? <a href="login.html">შედით</a></p>
+          <div class="form-group">
+            <label for="register-email">ელ. ფოსტა</label>
+            <input class="form-control" type="email" id="register-email" name="email"
+              placeholder="example@mail.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">ტელეფონის ნომერი</label>
+            <input class="form-control" type="tel" id="phone" name="phone"
+              placeholder="+995 5XX XX XX XX" autocomplete="tel" required>
+          </div>
+
+          <div class="form-group">
+            <label for="register-password">პაროლი</label>
+            <input class="form-control" type="password" id="register-password" name="password"
+              placeholder="მინიმუმ 8 სიმბოლო" autocomplete="new-password"
+              minlength="8" required>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">გაიმეორეთ პაროლი</label>
+            <input class="form-control" type="password" id="confirm-password"
+              name="confirm_password" placeholder="გაიმეორეთ პაროლი"
+              autocomplete="new-password" minlength="8" required>
+          </div>
+
+          <button class="btn-primary" type="submit">რეგისტრაცია</button>
+        </form>
+        <p class="auth-notice" id="registration-notice" role="status" aria-live="polite">
+          რეგისტრაცია ჯერ არ არის დაკავშირებული სერვერთან.
+        </p>
+      </section>
     </section>
   </main>
 
   <script>
+    const loginTab = document.getElementById("login-tab");
+    const registerTab = document.getElementById("register-tab");
+    const loginPanel = document.getElementById("login-panel");
+    const registerPanel = document.getElementById("register-panel");
+
+    function showAuthPanel(panelName, updateHash) {
+      const showLogin = panelName === "login";
+      loginPanel.hidden = !showLogin;
+      registerPanel.hidden = showLogin;
+      loginTab.setAttribute("aria-pressed", String(showLogin));
+      registerTab.setAttribute("aria-pressed", String(!showLogin));
+
+      if (updateHash) {
+        window.history.replaceState(null, "", showLogin ? "#login" : "#register");
+      }
+    }
+
+    loginTab.addEventListener("click", function () {
+      showAuthPanel("login", true);
+    });
+    registerTab.addEventListener("click", function () {
+      showAuthPanel("register", true);
+    });
+
+    const loginForm = document.getElementById("login-form");
     const registrationForm = document.getElementById("registration-form");
-    const password = document.getElementById("password");
+    const password = document.getElementById("register-password");
     const confirmPassword = document.getElementById("confirm-password");
 
     function validatePasswordMatch() {
@@ -150,11 +242,18 @@
 
     password.addEventListener("input", validatePasswordMatch);
     confirmPassword.addEventListener("input", validatePasswordMatch);
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("login-notice").textContent =
+        "შესვლა დროებით მიუწვდომელია — სერვერთან დაკავშირება ჯერ არ არის დამატებული.";
+    });
     registrationForm.addEventListener("submit", function (event) {
       event.preventDefault();
       document.getElementById("registration-notice").textContent =
         "რეგისტრაცია დროებით მიუწვდომელია — სერვერთან დაკავშირება ჯერ არ არის დამატებული.";
     });
+
+    showAuthPanel(window.location.hash === "#login" ? "login" : "register", false);
   </script>
 </body>
 </html>
