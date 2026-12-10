@@ -10,16 +10,19 @@
       position: relative;
       overflow: hidden;
       padding: clamp(4rem, 9vw, 7rem) 0;
-      background: linear-gradient(135deg, #f4f7fa 0%, #e8f2fb 100%);
+      background:
+        radial-gradient(circle at 82% 18%, rgba(197, 164, 109, 0.16), transparent 25rem),
+        linear-gradient(125deg, #101827 0%, #17283d 58%, #24374d 100%);
+      color: var(--white);
     }
 
     .advantages-hero::after {
       position: absolute;
-      top: -8rem;
-      right: -6rem;
-      width: 24rem;
-      height: 24rem;
-      border: 1px solid rgba(43, 108, 176, 0.12);
+      top: -12rem;
+      right: -8rem;
+      width: 34rem;
+      height: 34rem;
+      border: 1px solid rgba(197, 164, 109, 0.2);
       border-radius: 50%;
       content: "";
       pointer-events: none;
@@ -28,57 +31,122 @@
     .advantages-hero-content {
       position: relative;
       z-index: 1;
-      max-width: 760px;
+    }
+
+    .advantages-hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
     }
 
     .advantages-kicker {
       display: inline-block;
       margin-bottom: 1rem;
-      padding: 0.35rem 0.85rem;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(197, 164, 109, 0.38);
       border-radius: 50px;
-      background: #ebf4ff;
-      color: var(--primary);
-      font-size: 1.9rem;
+      background: rgba(197, 164, 109, 0.1);
+      color: #e5cc9d;
+      font-size: 0.82rem;
       font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
     .advantages-hero h1 {
-      max-width: 720px;
-      margin-bottom: 1rem;
-      font-size: 
+      max-width: 760px;
+      margin-bottom: 1.25rem;
+      color: var(--white);
+      font-size: clamp(1.45rem, 2.4vw, 2.1rem);
       line-height: 1.15;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.045em;
     }
 
     .advantages-hero p {
-      max-width: 650px;
-      margin-bottom: 1.75rem;
-      color: var(--slate-muted);
-      font-size: clamp(1rem, 2vw, 1.15rem);
+      max-width: 680px;
+      margin-bottom: 2rem;
+      color: #d1d8e1;
+      font-size: clamp(0.98rem, 1.6vw, 1.05rem);
+      line-height: 1.8;
+    }
+
+    .advantages-promise {
+      padding: clamp(1.4rem, 3vw, 2rem);
+      border: 1px solid rgba(197, 164, 109, 0.32);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.045);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .advantages-promise h2 {
+      margin-bottom: 0.75rem;
+      color: #e5cc9d;
+      font-size: 1.15rem;
+    }
+
+    .advantages-promise p {
+      margin-bottom: 1rem;
+      color: #d1d8e1;
+      font-size: 0.95rem;
+    }
+
+    .advantages-promise ul {
+      display: grid;
+      gap: 0.75rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .advantages-promise li {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      color: #f1f3f5;
+      font-size: 0.9rem;
+    }
+
+    .advantages-promise li::before {
+      color: #d6b982;
+      content: "—";
     }
 
     .advantages-section {
       padding-top: clamp(3rem, 7vw, 5rem);
       padding-bottom: clamp(3rem, 7vw, 5rem);
+      background: #f7f5f0;
     }
 
     .advantages-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: 1.1rem;
     }
 
     .advantage-card {
+      position: relative;
       height: 100%;
-      padding: 1.5rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      overflow: hidden;
+      padding: 1.6rem 1.4rem;
+      border: 1px solid #e8e1d5;
+      border-radius: 15px;
       background: var(--white);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(24, 35, 50, 0.045);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .advantage-card::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #b99559, #ead7b4);
+      content: "";
     }
 
     .advantage-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      transform: translateY(-5px);
+      border-color: #d7c49f;
+      box-shadow: 0 18px 34px rgba(24, 35, 50, 0.1);
     }
 
     .advantage-icon {
@@ -87,9 +155,10 @@
       height: 48px;
       margin-bottom: 1.25rem;
       place-items: center;
-      border-radius: 12px;
-      background: #ebf4ff;
-      color: var(--primary);
+      border: 1px solid #e7d8bb;
+      border-radius: 14px;
+      background: #f8f3e8;
+      color: #896b39;
       font-size: 0.9rem;
       font-weight: 800;
     }
@@ -98,23 +167,70 @@
       margin-bottom: 0.6rem;
       font-size: 1.1rem;
       line-height: 1.35;
+      letter-spacing: -0.015em;
     }
 
     .advantage-card p {
       color: var(--slate-muted);
       font-size: 0.95rem;
+      line-height: 1.75;
     }
 
     .advantages-stats {
       padding: clamp(2.5rem, 6vw, 3.5rem) 0;
+      background: #111b2a;
     }
 
     .stats-grid {
       align-items: center;
     }
 
+    .advantages-stats .stats-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .stat {
       padding: 0.75rem;
+    }
+
+    .advantages-stats .stat strong {
+      color: #d6b982;
+    }
+
+    .process-section {
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+      background: #fff;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .process-step {
+      padding: 1.5rem 1.25rem;
+      border-left: 1px solid #d8c49d;
+    }
+
+    .process-number {
+      display: block;
+      margin-bottom: 1rem;
+      color: #a9864d;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .process-step h3 {
+      margin-bottom: 0.65rem;
+      font-size: 1.05rem;
+    }
+
+    .process-step p {
+      color: var(--slate-muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
     }
 
     .advantage-cta {
@@ -122,26 +238,69 @@
       text-align: center;
     }
 
+    .advantage-cta-card {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: clamp(2rem, 6vw, 4rem);
+      border: 1px solid rgba(197, 164, 109, 0.3);
+      border-radius: 22px;
+      background: linear-gradient(125deg, #101827, #24374d);
+      box-shadow: 0 24px 55px rgba(16, 24, 39, 0.16);
+      color: var(--white);
+    }
+
     .advantage-cta h2 {
-      margin-bottom: 0.75rem;
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin-bottom: 1rem;
+      color: var(--white);
+      font-size: clamp(1.45rem, 3.5vw, 2rem);
     }
 
     .advantage-cta p {
-      max-width: 600px;
-      margin: 0 auto 1.5rem;
-      color: var(--slate-muted);
+      max-width: 650px;
+      margin: 0 auto 1.75rem;
+      color: #d1d8e1;
+      line-height: 1.75;
+    }
+
+    .advantage-cta .btn-primary {
+      background: #d6b982;
+      color: #172235;
+    }
+
+    .advantage-cta .btn-primary:hover {
+      background: #e5cc9d;
+    }
+
+    .office-map-section {
+      background: #f7f5f0;
     }
 
     @media (max-width: 900px) {
       .advantages-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 560px) {
+      .advantages-hero-layout {
+        grid-template-columns: 1fr;
+      }
+
       .advantages-grid {
         grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .process-step {
+        padding: 1.15rem 1rem;
       }
     }
 
@@ -173,13 +332,27 @@
   <main>
     <section class="advantages-hero">
       <div class="container advantages-hero-content">
-        <span class="advantages-kicker">თქვენი ინტერესები — ჩვენი პრიორიტეტი</span>
-        <h1>უძრავი ქონების არჩევა უფრო მარტივი და მშვიდი პროცესია</h1>
-        <p>
-          ბაზრის ანალიზიდან გარიგების დასრულებამდე, ჩვენ გეხმარებით ინფორმირებული
-          გადაწყვეტილების მიღებაში და ყველა მნიშვნელოვან ეტაპზე თქვენს გვერდით ვართ.
-        </p>
-        <a href="index.html#contact" class="btn-primary">დაგეგმეთ კონსულტაცია</a>
+        <div class="advantages-hero-layout">
+          <div>
+            <span class="advantages-kicker">პერსონალური მიდგომა • გააზრებული არჩევანი</span>
+            <h1>უძრავი ქონების არჩევა, რომელიც თქვენს მომავალს შეეფერება</h1>
+            <p>
+              BlueSky-ში თითოეული გადაწყვეტილება იწყება თქვენი საჭიროებების მოსმენით.
+              ვაერთიანებთ ბაზრის ცოდნას, მოლაპარაკების გამოცდილებასა და იურიდიულ სიფრთხილეს,
+              რათა რთული პროცესი გამჭვირვალე და მშვიდ გამოცდილებად იქცეს.
+            </p>
+            <a href="index.html#contact" class="btn-primary">დაგეგმეთ პერსონალური კონსულტაცია</a>
+          </div>
+          <aside class="advantages-promise" aria-label="ჩვენი მუშაობის პრინციპები">
+            <h2>თქვენს მხარეს — ყველა ეტაპზე</h2>
+            <p>თქვენი მიზნები განსაზღვრავს ჩვენს მუშაობას და შერჩევის თითოეულ ნაბიჯს.</p>
+            <ul>
+              <li>მხოლოდ მყიდველის ინტერესებზე ორიენტირებული მიდგომა</li>
+              <li>თქვენს კრიტერიუმებზე მორგებული შეთავაზებები</li>
+              <li>გასაგები ინფორმაცია ყველა გადაწყვეტილებამდე</li>
+            </ul>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -194,22 +367,22 @@
           <article class="advantage-card">
             <div class="advantage-icon" aria-hidden="true">01</div>
             <h3>ბაზრის ზუსტი ანალიზი</h3>
-            <p>ვიკვლევთ ბაზარს და ვაფასებთ ობიექტის რეალურ ღირებულებას, რათა არჩევანი ინფორმირებულად გააკეთოთ.</p>
+            <p>ვიკვლევთ ბაზრის მიმდინარე შეთავაზებებს და ერთმანეთს ვადარებთ ლოკაციას, მდგომარეობასა და ფასს. ასე უკეთ ხედავთ, როგორ შეესაბამება თითოეული ობიექტი თქვენს ბიუჯეტსა და მიზნებს.</p>
           </article>
           <article class="advantage-card">
             <div class="advantage-icon" aria-hidden="true">02</div>
             <h3>თქვენი ინტერესების დაცვა</h3>
-            <p>მოლაპარაკებისას წარმოვადგენთ თქვენს პოზიციას და ვეხმარებით თქვენთვის ხელსაყრელი პირობების განხილვაში.</p>
+            <p>მოლაპარაკებისას თქვენს პოზიციას მკაფიოდ წარმოვადგენთ და პირობებს ყურადღებით განვიხილავთ. გადაწყვეტილებას იღებთ სრული ინფორმაციის საფუძველზე, თქვენი პრიორიტეტების შესაბამისად.</p>
           </article>
           <article class="advantage-card">
             <div class="advantage-icon" aria-hidden="true">03</div>
             <h3>იურიდიული მხარდაჭერა</h3>
-            <p>ვმონაწილეობთ დოკუმენტაციის შემოწმებისა და გარიგების უსაფრთხოდ წარმართვის პროცესში.</p>
+            <p>გარიგებამდე ყურადღებას ვაქცევთ დოკუმენტაციის შემოწმებასა და მნიშვნელოვან დეტალებს. საჭიროების შემთხვევაში, პროცესში შესაბამის სპეციალისტებთან თანამშრომლობასაც ვეხმარებით.</p>
           </article>
           <article class="advantage-card">
             <div class="advantage-icon" aria-hidden="true">04</div>
             <h3>მხარდაჭერა ყველა ეტაპზე</h3>
-            <p>გეხმარებით მოთხოვნების დაზუსტებიდან შესაბამისი ვარიანტების შერჩევასა და გარიგების დასრულებამდე.</p>
+            <p>ერთად ვაზუსტებთ მოთხოვნებს, ვარჩევთ შესაბამის ვარიანტებს და განვიხილავთ შემდეგ ნაბიჯებს. ჩვენი გუნდი პროცესში თქვენს გვერდით რჩება გარიგების დასრულებამდე.</p>
           </article>
         </div>
       </div>
@@ -222,10 +395,6 @@
           <span>წარმატებული გარიგება</span>
         </div>
         <div class="stat">
-          <strong>98%</strong>
-          <span>კმაყოფილი კლიენტი</span>
-        </div>
-        <div class="stat">
           <strong>8</strong>
           <span>წამყვანი აგენტი</span>
         </div>
@@ -236,15 +405,48 @@
       </div>
     </section>
 
-    <section class="advantage-cta">
+    <section class="process-section" aria-labelledby="process-title">
       <div class="container">
-        <h2>მზად ხართ იპოვოთ თქვენთვის შესაფერისი ქონება?</h2>
-        <p>გაგვიზიარეთ თქვენი მიზნები და ერთად განვიხილოთ შემდეგი ნაბიჯები.</p>
-        <a href="index.html#contact" class="btn-primary">დაგვიკავშირდით</a>
+        <header class="section-header">
+          <h2 id="process-title">თქვენი გზა — მკაფიო ნაბიჯებით</h2>
+          <p>ყურადღებით დაგეგმილი პროცესი, სადაც ყოველი გადაწყვეტილება თქვენს მიზნებს ეყრდნობა.</p>
+        </header>
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="process-number">01 / მოსმენა</span>
+            <h3>ვაზუსტებთ თქვენს მიზნებს</h3>
+            <p>ვსაუბრობთ ბიუჯეტზე, სასურველ უბნებსა და იმ დეტალებზე, რომლებიც თქვენთვის მნიშვნელოვანია.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">02 / შერჩევა</span>
+            <h3>ვიკვლევთ შესაძლებლობებს</h3>
+            <p>ვადარებთ ხელმისაწვდომ ვარიანტებს და გიზიარებთ თქვენს კრიტერიუმებთან შესაბამის შეთავაზებებს.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">03 / განხილვა</span>
+            <h3>ვამოწმებთ მნიშვნელოვან დეტალებს</h3>
+            <p>ერთად განვიხილავთ ობიექტის მდგომარეობას, დოკუმენტაციასა და გარიგების პირობებს.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-number">04 / მხარდაჭერა</span>
+            <h3>გაგყვებით საბოლოო ნაბიჯამდე</h3>
+            <p>მოლაპარაკებიდან გარიგების დასრულებამდე გეხმარებით, რომ პროცესი თანმიმდევრული და გასაგები იყოს.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section bg-light" aria-labelledby="office-map-title">
+    <section class="advantage-cta">
+      <div class="container">
+        <div class="advantage-cta-card">
+          <h2>მზად ხართ იპოვოთ თქვენთვის შესაფერისი ქონება?</h2>
+          <p>გაგვიზიარეთ თქვენი მიზნები, ბიუჯეტი და სასურველი ლოკაცია. ერთად განვიხილოთ, რომელი ნაბიჯი მიგიყვანთ თქვენთვის სწორ არჩევანამდე.</p>
+          <a href="index.html#contact" class="btn-primary">დაგეგმეთ კონსულტაცია</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section office-map-section" aria-labelledby="office-map-title">
       <div class="container contact-map contact-map-light">
         <h2 id="office-map-title">ოფისის მისამართი რუკაზე</h2>
         <iframe
